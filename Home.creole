@@ -2,6 +2,7 @@
 
 kanzi
     * app
+    * benchmark
     * bitstream
     * entropy
     * function
@@ -9,8 +10,8 @@ kanzi
     * test
     * transform
     * util
-        * hash
-        * sort
+    * util/hash
+    * util/sort
 
 == Code Example ==
 
