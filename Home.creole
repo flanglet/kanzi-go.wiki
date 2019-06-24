@@ -74,7 +74,7 @@ func Decompress(block []byte) (int, error) {
 		return read, err
 	}
 
-	// Close Writer
+	// Close Reader
         err := is.Close()
 	return read, err
 }
