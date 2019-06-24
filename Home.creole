@@ -20,7 +20,10 @@ Here is how to compress/decompress a block to/from a file using RLT+TEXT as tran
 {{{
 package main
 
-import "github.com/flanglet/kanzi-go/io"
+import (
+	"os"
+	"github.com/flanglet/kanzi-go/io"
+)
 
 func Compress(block []byte) (int, error) {
 	// Create an io.WriteCloser
