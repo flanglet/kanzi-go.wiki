@@ -71,11 +71,11 @@ func Decompress(block []byte) (int, error) {
         read, err := is.Read(block)
 
 	if err != nil {
-		return written, err
+		return read, err
 	}
 
 	// Close Writer
         err := is.Close()
-	return written, err
+	return read, err
 }
 }}}
