@@ -43,12 +43,11 @@ func Compress(block []byte) (int, error) {
         // Compress block
 	written, err := os.Write(block)
 
-	if err != nil {
-		return written, err
+	if err == nil {
+		// Close Writer
+	        err = os.Close()
 	}
 
-        // Close Writer
-	err := os.Close()
 	return written, err
 }
 
@@ -70,12 +69,11 @@ func Decompress(block []byte) (int, error) {
 	// Decompress block
         read, err := is.Read(block)
 
-	if err != nil {
-		return read, err
+	if err == nil {
+		// Close Reader
+                err = is.Close()
 	}
 
-	// Close Reader
-        err := is.Close()
 	return read, err
 }
 }}}
