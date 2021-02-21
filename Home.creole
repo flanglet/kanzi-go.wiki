@@ -23,7 +23,7 @@ Description:
   * util/hash: implementations of the xxHash32 and xxHash64 hash functions
 
 
-=== Available transforms ===
+== Available transforms ==
 
 
 * BWT: Burrows Wheeler Transform (https://en.wikipedia.org/wiki/Burrows-Wheeler_transform)
