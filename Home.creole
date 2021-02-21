@@ -11,6 +11,18 @@ kanzi
     * util -> [ ]
     * util/hash -> [ ]
 
+Description:
+                  
+  * kanzi: definitions of common classes and interfaces
+  * app: contains the main applications (block compressor and decompressor)
+  * bitstream: utilities to manipulate a stream of data at the bit level
+  * entropy: implementation of several common entropy codecs
+  * io: implementation of Reader and Writer with block codec
+  * test: contains many classes to test the utility classes
+  * transform: implementation of common transforms        
+  * util/hash: implementations of the xxHash32 and xxHash64 hash functions
+
+
 === Available transforms ===
 
 
