@@ -92,6 +92,7 @@ func NewSuperDuperTransformWithCtx(ctx *map[string]interface{}) (*SuperDuperTran
 // to the destination. Returns number of bytes read, number of bytes
 // written and possibly an error.
 func (this *SuperDuperTransform) Forward(src, dst []byte) (uint, uint, error) {
+        // Ensure enough room in the destination buffer
 	if n := this.MaxEncodedLen(len(src)); len(dst) < n {
 		return 0, 0, fmt.Errorf("Output buffer is too small - size: %d, required %d", len(dst), n)
 	}
@@ -128,7 +129,7 @@ Implement Forward and Inverse methods as well as MaxEncodedLen(int). Do not writ
   
 Add the type, say 
 {{{
- SUPERDUPER_TYPE    = uint64(63)
+ SUPERDUPER_TYPE = uint64(63)
 }}}
 
 Let us say you use the name "SUPERDUPER" for the transform.
