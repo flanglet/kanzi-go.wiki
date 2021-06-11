@@ -105,7 +105,7 @@ func (this *SuperDuperTransform) Forward(src, dst []byte) (uint, uint, error) {
 	}
 
         for i := range(src) {
-		dst[i] = src[i] ^ 255
+		dst[i] = src[i] ^ 0xAA
         }
 
 	return uint(len(src)), uint(len(dst)), nil
@@ -124,7 +124,7 @@ func (this *SuperDuperTransform) Inverse(src, dst []byte) (uint, uint, error) {
 	}
 
         for i := range(src) {
-		dst[i] = src[i] ^ 255
+		dst[i] = src[i] ^ 0xAA
         }
 
 	return uint(len(src)), uint(len(dst)), nil
