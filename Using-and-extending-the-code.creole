@@ -2,7 +2,7 @@
 
 Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum:
 
-{{{
+```Go
 package main
 
 import (
@@ -61,7 +61,7 @@ func Decompress(block []byte) (int, error) {
 
 	return read, err
 }
-}}}
+```
 
 
 == Implementing a new transform ==
@@ -71,7 +71,7 @@ Here is how to implement and add a new transform to kanzi.
 * Step 1: write the transform code
 
 For example:
-{{{
+```Go
 type SuperDuperTransform struct {
 }
 
@@ -119,8 +119,7 @@ func (this *SuperDuperTransform) Inverse(src, dst []byte) (uint, uint, error) {
 func (this SuperDuperTransform) MaxEncodedLen(srcLen int) int {
 	return srcLen
 }
-
-}}}
+```
 
 Always provide a constructor with a context: the context map contains all the application wide information (such as block size, number of jobs, input & output names, etc ...). Always implement the ByteTransform interface and do not create more goroutines than the number of jobs provided in the context.
 Implement Forward and Inverse methods as well as MaxEncodedLen(int). Do not write to stdio or stderr.
@@ -128,17 +127,17 @@ Implement Forward and Inverse methods as well as MaxEncodedLen(int). Do not writ
 * Step 2: Register the transform in tranform/Factory.go
   
 Add the type, say 
-{{{
+```Go
  SUPERDUPER_TYPE = uint64(63)
-}}}
+```
 
 Let us say you use the name "SUPERDUPER" for the transform.
 Update the following methods:
-{{{
+```Go
 func newToken(ctx *map[string]interface{}, functionType uint64) (kanzi.ByteTransform, error) 
 func getByteFunctionNameToken(functionType uint64) string
 func getByteFunctionTypeToken(name string) uint64 
-}}}
+```
 
 * step 3: Update the help message in app/Kanzi.go
 
