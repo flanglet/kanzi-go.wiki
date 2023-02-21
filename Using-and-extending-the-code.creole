@@ -19,18 +19,18 @@ func Compress(block []byte) (int, error) {
 	}
 
 	// Create a Writer (CompressedOutputStream)
-        os, err := kio.NewCompressedOutputStream(output, "HUFFMAN", "RLT+TEXT", 1024*1024, 4, true)
+        kos, err := kio.NewCompressedOutputStream(output, "HUFFMAN", "RLT+TEXT", 1024*1024, 4, true)
 
 	if err != nil {
 		return 0, err
 	}
 
         // Compress block
-	written, err := os.Write(block)
+	written, err := kos.Write(block)
 
 	if err == nil {
 		// Close Writer
-	        err = os.Close()
+	        err = kos.Close()
 	}
 
 	return written, err
@@ -45,18 +45,18 @@ func Decompress(block []byte) (int, error) {
 	}
 
 	// Create a Reader (CompressedInputStream)
-        is, err := kio.NewCompressedInputStream(input, 4)
+        kis, err := kio.NewCompressedInputStream(input, 4)
 
 	if err != nil {
 		return 0, err
 	}
 
 	// Decompress block
-        read, err := is.Read(block)
+        read, err := kis.Read(block)
 
 	if err == nil {
 		// Close Reader
-                err = is.Close()
+                err = kis.Close()
 	}
 
 	return read, err
