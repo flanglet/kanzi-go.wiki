@@ -37,13 +37,12 @@ Decompress the file foo.knz to foo.knz.bak and force an overwrite. Use 2 jobs to
 == Package hierarchy ==
 
 kanzi
-    * app -> [io, transform] 
+    * app -> [io, transform, internal] 
     * benchmark -> [entropy, transform, bitstream, util/hash]
-    * bitstream -> [ ]
-    * entropy -> [ ]
+    * bitstream -> [util]
+    * entropy -> [internal, bitstream, util]
     * io -> [entropy, transform, bitstream, util/hash]
-    * test -> [entropy, transform, bitstream, util]
-    * transform -> [ ]
+    * transform -> [entropy, bitstream, internal]
     * util -> [ ]
 
 Description:
