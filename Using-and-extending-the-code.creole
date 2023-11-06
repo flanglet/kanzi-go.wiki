@@ -1,3 +1,10 @@
+Kanzi provides a CompressedOutputStream type that implements the Writer interface 
+and a CompressedInputStream type that implements the Reader interface as main 
+constructs to compress and decompress data.
+
+
+See doc [[kanzi-go/v2/io|https://pkg.go.dev/github.com/flanglet/kanzi-go/v2/io]]
+
 == Compressing/Decompressing data ==
 
 Here is how to compress/decompress a block to/from a file using RLT+TEXT as transform, Huffman as entropy codec, using a block size of 1 MB, 4 jobs and a checksum:
