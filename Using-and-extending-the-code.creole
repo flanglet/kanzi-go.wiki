@@ -1,6 +1,4 @@
-Kanzi provides a CompressedOutputStream type that implements the Writer interface 
-and a CompressedInputStream type that implements the Reader interface as main 
-constructs to compress and decompress data.
+Kanzi provides a Writer and a Reader as main  constructs to compress and decompress data blocks.
 
 
 See doc [[kanzi-go/v2/io|https://pkg.go.dev/github.com/flanglet/kanzi-go/v2/io]]
@@ -25,19 +23,19 @@ func Compress(block []byte) (int, error) {
 		return 0, err
 	}
 
-	// Create a Writer (CompressedOutputStream)
-        kos, err := kio.NewCompressedOutputStream(output, "HUFFMAN", "RLT+TEXT", 1024*1024, 4, true)
+	// Create a Writer
+        w, err := kio.NewWriter(output, "HUFFMAN", "RLT+TEXT", 1024*1024, 4, true)
 
 	if err != nil {
 		return 0, err
 	}
 
         // Compress block
-	written, err := kos.Write(block)
+	written, err := w.Write(block)
 
 	if err == nil {
 		// Close Writer
-	        err = kos.Close()
+	        err = w.Close()
 	}
 
 	return written, err
@@ -51,19 +49,19 @@ func Decompress(block []byte) (int, error) {
 		return 0, err
 	}
 
-	// Create a Reader (CompressedInputStream)
-        kis, err := kio.NewCompressedInputStream(input, 4)
+	// Create a Reader
+        r, err := kio.NewReader(input, 4)
 
 	if err != nil {
 		return 0, err
 	}
 
 	// Decompress block
-        read, err := kis.Read(block)
+        read, err := r.Read(block)
 
 	if err == nil {
 		// Close Reader
-                err = kis.Close()
+                err = r.Close()
 	}
 
 	return read, err
@@ -73,7 +71,7 @@ func Decompress(block []byte) (int, error) {
 
 == Implementing a new transform ==
 
-Here is how to implement and add a new transform to kanzi.
+Here is how to implement and add a new transform to Kanzi.
 
 * Step 1: write the transform code
 
