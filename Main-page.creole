@@ -41,6 +41,7 @@ kanzi
     * benchmark -> [entropy, transform, bitstream, util/hash]
     * bitstream -> [util]
     * entropy -> [internal, bitstream, util]
+    * internal -> []
     * io -> [entropy, transform, bitstream, util/hash]
     * transform -> [entropy, bitstream, internal]
     * util -> [ ]
