@@ -38,23 +38,25 @@ Decompress the file foo.knz to foo.knz.bak and force an overwrite. Use 2 jobs to
 
 kanzi
     * app -> [io, transform, internal] 
-    * benchmark -> [entropy, transform, bitstream, util/hash]
+    * benchmark -> [entropy, transform, bitstream, hash, internal]
     * bitstream -> [util]
     * entropy -> [internal, bitstream, util]
     * internal -> []
-    * io -> [entropy, transform, bitstream, util/hash]
+    * io -> [entropy, transform, bitstream, hash, internal]
     * transform -> [entropy, bitstream, internal]
-    * util -> [ ]
+    * hash-> []
 
 Description:
                   
   * kanzi: definitions of common classes and interfaces
   * app: contains the main applications (block compressor and decompressor)
+  * benchmark: benchmarking code
   * bitstream: utilities to manipulate a stream of data at the bit level
   * entropy: implementation of several common entropy codecs
+  * internal: non public utilities
   * io: implementation of io.Reader and io.Writer with block codec (de)compression
   * transform: implementation of common data transforms        
-  * util: implementation of the xxHash32 and other utility functions
+  * hash: implementation of the xxHash32 and other utility functions
 
 == Block compressor ==
 
