@@ -39,7 +39,7 @@ Decompress the file foo.knz to foo.knz.bak and force an overwrite. Use 2 jobs to
 kanzi
     * app -> [io, transform, internal] 
     * benchmark -> [entropy, transform, bitstream, hash, internal]
-    * bitstream -> [util]
+    * bitstream -> [util, internal]
     * entropy -> [internal, bitstream, util]
     * internal -> []
     * io -> [entropy, transform, bitstream, hash, internal]
