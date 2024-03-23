@@ -88,7 +88,7 @@ func NewSuperDuperTransform() (*SuperDuperTransform, error) {
 
 // NewSuperDuperTransformWithCtx creates a new instance of SuperDuperTransform using a
 // configuration map as parameter.
-func NewSuperDuperTransformWithCtx(ctx *map[string]interface{}) (*SuperDuperTransform, error) {
+func NewSuperDuperTransformWithCtx(ctx *map[string]any) (*SuperDuperTransform, error) {
 	this := &SuperDuperTransform{}
 	return this, nil
 }
@@ -129,7 +129,7 @@ func (this SuperDuperTransform) MaxEncodedLen(srcLen int) int {
 Always provide a constructor with a context: the context map contains all the application wide information (such as block size, number of jobs, input & output names, etc ...). Always implement the ByteTransform interface and do not create more goroutines than the number of jobs provided in the context.
 Implement Forward and Inverse methods as well as MaxEncodedLen(int). Do not write to stdio or stderr.
 
-* Step 2: Register the transform in tranform/Factory.go
+* Step 2: Register the transform in transform/Factory.go
   
 Add the type, say 
 ```Go
@@ -150,5 +150,5 @@ In printHelp(), add the SUPERDUPER transform to the list in the -t option sectio
 
 * This is it. For example, run 
 {{{
-Kanzi -i foo.txt -f -t SUPERDUPER -e none -j 2 -v 4
+Kanzi -i foo.txt -f -t SUPERDUPER -j 2 -v 4
 }}}
