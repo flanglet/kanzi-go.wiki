@@ -191,6 +191,8 @@ The bitstream must terminate with an empty block.
 
 This is encoded as a single null byte (0x00), representing 5 zero bits for logSize and 3 zero bits for cbs.
 
+
+
 == Kanzi Bitstream Specification (Version 7) ==
 
 Version 7 preserves the global header layout, block framing, block checksum, and End of Stream marker of version 6. It changes the header checksum mixing function, adds a checksum to each block header, and introduces transformed-copy blocks.
